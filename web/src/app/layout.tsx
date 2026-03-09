@@ -8,6 +8,7 @@ import WhatsAppButton from '@/components/WhatsAppButton';
 import { Toaster } from '@/components/ui/sonner';
 import { VersionProvider } from '@/lib/VersionContext';
 import { VersionToggle } from '@/components/VersionToggle';
+import { CustomCursorProvider } from '@/lib/CustomCursor';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const cinzel = Cinzel({ subsets: ['latin'], variable: '--font-cinzel' });
@@ -27,14 +28,16 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${cinzel.variable} ${outfit.variable}`}>
       <body className={`min-h-screen bg-background font-sans antialiased text-white`}>
         <VersionProvider>
-          <div className="grain-overlay">
-            <VersionToggle />
-            <NavbarWrapper />
-            <main>{children}</main>
-            <FooterWrapper />
-            <WhatsAppButton />
-            <Toaster position="top-right" />
-          </div>
+          <CustomCursorProvider>
+            <div className="grain-overlay">
+              <VersionToggle />
+              <NavbarWrapper />
+              <main>{children}</main>
+              <FooterWrapper />
+              <WhatsAppButton />
+              <Toaster position="top-right" />
+            </div>
+          </CustomCursorProvider>
         </VersionProvider>
       </body>
     </html>

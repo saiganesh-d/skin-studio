@@ -2,34 +2,39 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
+export type UiVersion = 'v1' | 'v2' | 'v3';
+
 type VersionContextType = {
-  version: 'v1' | 'v2';
-  setVersion: (v: 'v1' | 'v2') => void;
-  toggleVersion: () => void;
+  version: UiVersion;
+  setVersion: (v: UiVersion) => void;
+  nextVersion: () => void;
 };
 
 const VersionContext = createContext<VersionContextType | undefined>(undefined);
 
 export function VersionProvider({ children }: { children: React.ReactNode }) {
-  const [version, setVersionState] = useState<'v1' | 'v2'>('v1');
+  const [version, setVersionState] = useState<UiVersion>('v1');
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     // Read from localStorage on mount
-    const saved = localStorage.getItem('site_version');
-    if (saved === 'v2') {
-      setVersionState('v2');
+    const saved = localStorage.getItem('site_version') as UiVersion | null;
+    if (saved && ['v1', 'v2', 'v3'].includes(saved)) {
+      setVersionState(saved);
     }
     setMounted(true);
   }, []);
 
-  const setVersion = (v: 'v1' | 'v2') => {
+  const setVersion = (v: UiVersion) => {
     setVersionState(v);
     localStorage.setItem('site_version', v);
   };
 
-  const toggleVersion = () => {
-    setVersion(version === 'v1' ? 'v2' : 'v1');
+  const nextVersion = () => {
+    const sequence: UiVersion[] = ['v1', 'v2', 'v3'];
+    const currentIndex = sequence.indexOf(version);
+    const nextIndex = (currentIndex + 1) % sequence.length;
+    setVersion(sequence[nextIndex]);
   };
 
   // Prevent hydration mismatch by rendering nothing until mounted
@@ -38,7 +43,7 @@ export function VersionProvider({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <VersionContext.Provider value={{ version, setVersion, toggleVersion }}>
+    <VersionContext.Provider value={{ version, setVersion, nextVersion }}>
       {children}
     </VersionContext.Provider>
   );
@@ -51,3 +56,4 @@ export function useVersion() {
   }
   return context;
 }
+

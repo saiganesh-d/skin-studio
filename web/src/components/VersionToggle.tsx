@@ -1,34 +1,56 @@
 "use client"
 
-import { useVersion } from "@/lib/VersionContext";
-import { motion, AnimatePresence } from "framer-motion";
+import { useVersion, UiVersion } from "@/lib/VersionContext";
+import { motion } from "framer-motion";
 
 export function VersionToggle() {
-  const { version, toggleVersion } = useVersion();
+  const { version, nextVersion, setVersion } = useVersion();
+
+  const handlePillClick = (e: React.MouseEvent, selected: UiVersion) => {
+    e.stopPropagation();
+    setVersion(selected);
+  };
 
   return (
-    <div className="fixed top-0 left-0 w-full z-[100] flex justify-center pointer-events-none p-2">
+    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] flex justify-center pointer-events-none p-2">
       <div 
-        onClick={toggleVersion}
-        className="pointer-events-auto bg-black/80 backdrop-blur-md border border-white/20 text-white/90 text-[10px] uppercase tracking-widest px-4 py-1.5 rounded-full cursor-pointer hover:bg-black transition-colors flex items-center gap-3 group"
+        className="pointer-events-auto bg-black/80 backdrop-blur-xl border border-white/20 text-white/90 text-[10px] uppercase tracking-widest p-1.5 rounded-full flex items-center shadow-2xl overflow-hidden"
       >
-        <span className="opacity-50">Viewing:</span>
-        <div className="flex gap-2 relative">
-          <span className={version === 'v1' ? 'text-white' : 'text-white/30'}>Classic (V1)</span>
-          <span className={version === 'v2' ? 'text-[#D4A373]' : 'text-white/30'}>Premium (V2)</span>
+        <div className="flex relative items-center gap-1">
           
-          {/* Animated active pill */}
+          <button 
+            onClick={(e) => handlePillClick(e, 'v1')}
+            className={`relative px-4 py-2 rounded-full transition-colors z-10 ${version === 'v1' ? 'text-black font-semibold' : 'text-white hover:text-white/70'}`}
+          >
+            Classic
+          </button>
+
+          <button 
+            onClick={(e) => handlePillClick(e, 'v2')}
+            className={`relative px-4 py-2 rounded-full transition-colors z-10 ${version === 'v2' ? 'text-black font-semibold' : 'text-white hover:text-white/70'}`}
+          >
+            Dark V2
+          </button>
+
+          <button 
+            onClick={(e) => handlePillClick(e, 'v3')}
+            className={`relative px-4 py-2 rounded-full transition-colors z-10 ${version === 'v3' ? 'text-black font-semibold' : 'text-[#D4A373] hover:text-[#D4A373]/70'}`}
+          >
+            Pinnacle
+          </button>
+
+          {/* Animated Background Pill */}
           <motion.div 
-            layout
-            className="absolute -inset-y-1 block bg-white/10 rounded border border-white/10"
+            layoutId="active-pill"
+            className="absolute inset-y-0 rounded-full bg-white z-0"
+            initial={false}
             animate={{
-              left: version === 'v1' ? '-4px' : '52%',
-              right: version === 'v1' ? '52%' : '-4px'
+              left: version === 'v1' ? '0%' : version === 'v2' ? '33.33%' : '66.66%',
+              width: '33.33%'
             }}
-            transition={{ type: "spring", stiffness: 300, damping: 30 }}
+            transition={{ type: "spring", stiffness: 400, damping: 30 }}
           />
         </div>
-        <span className="opacity-0 group-hover:opacity-50 transition-opacity ml-1">Click to toggle</span>
       </div>
     </div>
   );
