@@ -17,7 +17,7 @@ export default function AboutPageV2() {
 
   const revealUp = {
     hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 1, ease: [0.22, 1, 0.36, 1] } }
+    visible: { opacity: 1, y: 0, transition: { duration: 1 } }
   };
 
   return (
@@ -31,7 +31,7 @@ export default function AboutPageV2() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: "easeOut" }}
+            transition={{ duration: 1 }}
           >
             <span className="text-[10px] uppercase tracking-[0.4em] text-[#D4A373] mb-8 block font-light">
               Medical Director

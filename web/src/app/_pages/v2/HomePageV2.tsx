@@ -20,12 +20,12 @@ export default function HomePageV2() {
   // Reveal animations
   const revealUp = {
     hidden: { opacity: 0, y: 40 },
-    visible: { opacity: 1, y: 0, transition: { duration: 1, ease: [0.22, 1, 0.36, 1] } }
+    visible: { opacity: 1, y: 0, transition: { duration: 1 } }
   };
 
   const revealRight = {
     hidden: { opacity: 0, x: -40 },
-    visible: { opacity: 1, x: 0, transition: { duration: 1, ease: [0.22, 1, 0.36, 1] } }
+    visible: { opacity: 1, x: 0, transition: { duration: 1 } }
   };
 
   return (
@@ -52,7 +52,7 @@ export default function HomePageV2() {
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.5, ease: "easeOut" }}
+            transition={{ duration: 1.5 }}
           >
             <span className="text-[10px] uppercase tracking-[0.4em] text-[#D4A373] mb-8 block font-light">
               Visakhapatnam's Premier Clinic
@@ -62,7 +62,7 @@ export default function HomePageV2() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 1.2, delay: 0.2 }}
           >
             <h1 className="font-cinzel text-5xl md:text-7xl lg:text-8xl tracking-widest leading-[1.1] mb-8 text-white">
               MASTERING<br/>
