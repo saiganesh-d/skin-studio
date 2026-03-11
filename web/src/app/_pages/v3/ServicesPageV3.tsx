@@ -12,7 +12,8 @@ export default function ServicesPageV3() {
     target: targetRef,
   });
 
-  const x = useTransform(scrollYProgress, [0, 1], ["10%", "-75%"]);
+  // Increased scroll distance to ensure the final gallery slide fully enters the viewport
+  const x = useTransform(scrollYProgress, [0, 1], ["0%", "-85%"]);
 
   useEffect(() => {
     setMounted(true);
@@ -75,10 +76,10 @@ export default function ServicesPageV3() {
       {/* Horizontal Scroll Section */}
       <section ref={targetRef} className="relative h-[300vh] bg-[#1a1a1a]">
         <div className="sticky top-0 flex h-screen items-center overflow-hidden">
-          <motion.div style={{ x }} className="flex gap-20 px-20 lg:px-40 py-20">
+          <motion.div style={{ x }} className="flex gap-10 md:gap-20 px-10 md:px-20 lg:px-40 py-20 w-max">
             
             {/* Introductory Sticky Slide */}
-            <div className="w-[40vw] min-w-[300px] max-w-[500px] flex flex-col justify-center text-[#FAF9F6] shrink-0">
+            <div className="w-[85vw] md:w-[40vw] min-w-[300px] max-w-[500px] flex flex-col justify-center text-[#FAF9F6] shrink-0">
                <h2 className="font-cinzel text-4xl mb-8">Our Modalities</h2>
                <p className="font-outfit font-light text-white/50 leading-relaxed text-sm">
                  We do not offer menus. We offer architectural blueprints for your skin. Each patient receives a completely bespoke protocol drawn from our four pillars of clinical intervention. Scroll to examine the gallery.
@@ -87,7 +88,7 @@ export default function ServicesPageV3() {
 
             {/* Gallery Slides */}
             {services.map((item, idx) => (
-              <div key={idx} className="group relative w-[60vw] min-w-[400px] max-w-[800px] h-[70vh] shrink-0 cursor-none flex flex-col overflow-hidden">
+              <div key={idx} className="group relative w-[85vw] md:w-[60vw] min-w-[320px] md:min-w-[400px] max-w-[800px] h-[60vh] md:h-[70vh] shrink-0 cursor-none flex flex-col overflow-hidden">
                 <div className="flex justify-between items-end mb-6 z-10 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-4">
                   <h3 className="font-cinzel text-3xl md:text-5xl text-[#FAF9F6]">{item.title}</h3>
                   <span className="font-outfit text-sm text-[#FAF9F6]/30">{item.num}</span>

@@ -59,7 +59,7 @@ export default function HomePageV3() {
               variants={textUpReveal}
               initial="hidden"
               animate="visible"
-              className="font-cinzel text-[12vw] leading-[0.85] text-center tracking-tighter text-[#1a1a1a]"
+              className="font-cinzel text-[18vw] md:text-[12vw] leading-[0.85] text-center tracking-tighter text-[#1a1a1a]"
             >
               RADIANT
             </motion.h1>
@@ -70,7 +70,7 @@ export default function HomePageV3() {
               initial="hidden"
               animate="visible"
               transition={{ delay: 0.1 }}
-              className="font-cinzel text-[12vw] leading-[0.85] text-center tracking-tighter text-[#1a1a1a]"
+              className="font-cinzel text-[18vw] md:text-[12vw] leading-[0.85] text-center tracking-tighter text-[#1a1a1a]"
             >
               SKIN
             </motion.h1>
@@ -88,7 +88,7 @@ export default function HomePageV3() {
             style={{ y: yImage, scale: scaleImage }}
             src="/dr-kathyayani.png" 
             alt="Dr. Kathyayani"
-            className="absolute inset-0 w-full h-full object-cover filter brightness-[0.95] contrast-[1.05]"
+            className="absolute inset-0 w-full h-full object-cover object-top md:object-center filter brightness-[0.95] contrast-[1.05]"
           />
         </motion.div>
 
